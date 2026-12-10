@@ -4,7 +4,9 @@
 Run from the repo root:  python3 docs/tools/build_service_pages.py
 Pages are written to <slug>/index.html. Re-run after changing the header, footer or copy.
 """
-import html, json, re, pathlib
+import html, json, re, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import blog_links
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 BASE = 'https://portfolio.theunposedstory.workers.dev/'
@@ -124,6 +126,9 @@ PAGES = [
 
 def wa(text): return 'https://wa.me/' + WA + '?text=' + re.sub(r'[^A-Za-z0-9]', lambda m: '%%%02X' % ord(m.group()) if ord(m.group()) < 128 else m.group(), text)
 
+READS = {'wedding-photography': ('choose', 'wedding photographer'), 'pre-wedding-shoot': ('pre-wedding',),
+         'cinematic-wedding-films': ('film', 'choose'), 'haldi-bridal-photography': ('haldi', 'bridal', 'choose')}
+
 def page(p):
     url = BASE + p['slug'] + '/'
     cats = p['cat'].split(',')
@@ -206,6 +211,8 @@ def page(p):
   </div>
 </section>
 
+{blog_links.cards('../', blog_links.pick(READS.get(p['slug'], ())))}
+
 <section class="sec process" aria-labelledby="pr-h">
   <div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">How it works</span><h2 class="h2" id="pr-h">From hello to <em>heirloom</em></h2></div></div>
@@ -269,6 +276,7 @@ def page(p):
 '''
 
 def main():
+    blog_links.home()                         # homepage 'From the journal' block (latest posts)
     for p in PAGES:
         d = ROOT / p['slug']; d.mkdir(exist_ok=True)
         (d / 'index.html').write_text(page(p))

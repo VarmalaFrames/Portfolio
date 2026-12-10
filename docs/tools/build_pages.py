@@ -9,6 +9,7 @@ Build order: build_service_pages.py -> build_pages.py -> stamp_assets.py -> buil
 """
 import json, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import blog_links
 from build_service_pages import (ROOT, BASE, home, cut, up, esc, wa, HEADER, FOOTER, FAB, MBAR, STEPS, FIG_HTML,
                                  PAGES as SERVICES)
 
@@ -225,6 +226,8 @@ pkg_main = hero('Wedding Photography Packages in Mumbai', 'Collections designed 
   </div>
 </section>
 
+{blog_links.cards('../', blog_links.pick(('choose', 'cost', 'price')), heading='Before you <em>book</em>', hid='read-h')}
+
 <section class="sec process" aria-labelledby="pr-h">
   <div class="wrap">
     {sec_head('How booking works', 'From hello to <em>heirloom</em>', 'pr-h')}
@@ -272,6 +275,19 @@ port_main = f'''<section class="blog-hero">
     </div>
   </div>
 </section>
+<section class="sec" aria-labelledby="inside-h" style="padding-top:0">
+  <div class="wrap">
+    {sec_head('Inside the portfolio', 'Four kinds of <em>stories</em>', 'inside-h')}
+    <div class="incl">
+      <div class="incl-card"><h3><a href="../wedding-photography/">Weddings</a></h3><p>Candid moments and complete traditional coverage of every ritual: the varmala, pheras, sindoor and the family around you. Sandip personally photographs every wedding, across Mumbai, Thane, Navi Mumbai, Pune and destination venues.</p></div>
+      <div class="incl-card"><h3><a href="../pre-wedding-shoot/">Pre-wedding shoots</a></h3><p>Relaxed sessions at beaches, heritage forts and golden-hour spots around Mumbai, with gentle direction instead of stiff poses. Pre-wedding shoots start from ₹12,000, or are included in Platinum.</p></div>
+      <div class="incl-card"><h3><a href="../haldi-bridal-photography/">Haldi &amp; mehendi</a></h3><p>The colour, the laughter and the teasing: haldi, mehendi and sangeet photographed as they happen, along with the elders, cousins and family groups.</p></div>
+      <div class="incl-card"><h3><a href="../haldi-bridal-photography/">Bridal portraits</a></h3><p>Calm, comfortable portraits in soft light that bring out the bride’s jewellery, outfit and personality, with no forced smiles.</p></div>
+      <div class="incl-card"><h3><a href="../cinematic-wedding-films/">Wedding films</a></h3><p>Teasers, cinematic highlight films, full event videos and Instagram reels, with drone coverage in the Gold collection.</p></div>
+      <div class="incl-card"><h3>Your full gallery</h3><p>Every couple receives edited photos in an online gallery to share with family, delivered within 2 months at the most.</p></div>
+    </div>
+  </div>
+</section>
 <section class="sec related" aria-labelledby="rel-h" style="padding-top:0">
   <div class="wrap">
     {sec_head('Explore by service', 'Find the story <em>you’re planning</em>', 'rel-h')}
@@ -305,6 +321,19 @@ rev_main = f'''<section class="blog-hero">
       <div class="incl-card"><h3>Comfort</h3><p>Couples say Sandip made them feel at ease throughout the shoot, so the photos look natural.</p></div>
       <div class="incl-card"><h3>Emotion</h3><p>Photos that “feel alive” and a film that “feels like a movie”: real moments, not stiff poses.</p></div>
       <div class="incl-card"><h3>Smooth process</h3><p>From planning to delivery, a professional team that keeps everything simple.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec" aria-labelledby="promise-h" style="padding-top:0">
+  <div class="wrap">
+    {sec_head('What every couple can expect', 'How we earn <em>these reviews</em>', 'promise-h')}
+    <div class="incl">
+      <div class="incl-card"><h3>Sandip, in person</h3><p>Sandip Lade personally shoots every wedding and pre-wedding we take on, so the photographer you meet is the one behind the camera.</p></div>
+      <div class="incl-card"><h3>A reply within 24 hours</h3><p>Message us on WhatsApp with your date and city and you’ll hear back within a day, with availability and a detailed quotation.</p></div>
+      <div class="incl-card"><h3>Delivery within 2 months</h3><p>Edited photos, films and albums are delivered within 2 months at the most, in an online gallery you can share with family.</p></div>
+      <div class="incl-card"><h3>Clear payments</h3><p>Pay 30% to book, 50% before the wedding and 20% on delivery, or 50/50. Everything is written in your quotation.</p></div>
+      <div class="incl-card"><h3>Candid and complete</h3><p>Natural, emotional moments plus traditional coverage of every ritual and family group, so nothing important is missed.</p></div>
+      <div class="incl-card"><h3>Loved your photos?</h3><p>Tell other couples on Google. Every honest review helps another family find a photographer they can trust.</p></div>
     </div>
   </div>
 </section>

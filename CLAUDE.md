@@ -132,6 +132,10 @@ Open business point: drone add-on (₹5K) undercuts Gold — suggested ~₹12K.
 - **Because Apps Script commits to `main`, always `git pull` before committing locally.** After a header/footer
   change: build_service_pages.py → stamp_assets.py, push, then Blog tab → "Rebuild all live posts".
 - Empty blog listing is `noindex` until the first post is published.
+- Internal links to posts: `docs/tools/blog_links.py` reads published posts from blog/*/index.html and writes a
+  "From the journal" block on the homepage (between <!--JOURNAL-START/END--> markers), on each service page (most
+  relevant posts first) and on Packages. It runs inside build_service_pages.py / build_pages.py — so after the owner
+  publishes new posts, git pull and re-run the build order to link them (posts otherwise only get links from /blog/).
 
 ## Speed, accessibility & AI files (Nov 2026)
 - PageSpeed (live): desktop 100/97/100/100, mobile 88 before tuning; local Lighthouse after tuning:
